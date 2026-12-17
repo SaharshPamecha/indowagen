@@ -47,8 +47,10 @@ const containerSx = {
 // it never covers any part of the campaign artwork such as phone numbers.
 const closeButtonSx = {
   position: 'absolute' as const,
-  top: { xs: -12, sm: -16 },
-  right: { xs: -8, sm: -16 },
+  // On phones the banner is narrow, so the button sits fully above it
+  // (right-aligned) instead of overlapping the corner.
+  top: { xs: -52, sm: -16 },
+  right: { xs: 0, sm: -16 },
   backgroundColor: 'white',
   color: '#111',
   boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
