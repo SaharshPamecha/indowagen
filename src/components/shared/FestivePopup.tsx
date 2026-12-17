@@ -42,22 +42,43 @@ const containerSx = {
   bgcolor: 'background.paper',
 };
 
+// The close button sits just outside the banner's top-right corner (it is a
+// sibling of the scrollable container, positioned against the outer box), so
+// it never covers any part of the campaign artwork such as phone numbers.
 const closeButtonSx = {
   position: 'absolute' as const,
-  top: 8,
-  right: 8,
-  backgroundColor: 'rgba(0,0,0,0.5)',
-  color: 'white',
-  '&:hover': { backgroundColor: 'rgba(0,0,0,0.7)' },
+  top: { xs: -12, sm: -16 },
+  right: { xs: -8, sm: -16 },
+  backgroundColor: 'white',
+  color: '#111',
+  boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
+  '&:hover': { backgroundColor: '#f0f0f0' },
   zIndex: 2,
 };
+
+// Show the popup at most once per browser session, so visitors who come back
+// to the home page aren't interrupted again. Keyed by image so a new campaign
+// banner shows again even to visitors who closed the previous one.
+const POPUP_SEEN_KEY = `iw_popup_seen:${POPUP_IMAGE_SRC}`;
 
 export default function FestivePopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (!POPUP_ENABLED) return;
-    const t = setTimeout(() => setOpen(true), POPUP_OPEN_DELAY_MS);
+    try {
+      if (window.sessionStorage.getItem(POPUP_SEEN_KEY)) return;
+    } catch {
+      // sessionStorage unavailable (e.g. privacy mode) – just show the popup.
+    }
+    const t = setTimeout(() => {
+      setOpen(true);
+      try {
+        window.sessionStorage.setItem(POPUP_SEEN_KEY, '1');
+      } catch {
+        // ignore
+      }
+    }, POPUP_OPEN_DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 
@@ -70,10 +91,10 @@ export default function FestivePopup() {
   return (
     <Modal open={open} onClose={handleClose} aria-labelledby="festive-popup" sx={{ backdropFilter: 'blur(2px)' }}>
       <Box sx={modalStyle}>
+        <IconButton aria-label="Close" onClick={handleClose} size="small" sx={closeButtonSx}>
+          <CloseIcon />
+        </IconButton>
         <Box sx={containerSx}>
-          <IconButton aria-label="Close" onClick={handleClose} size="small" sx={closeButtonSx}>
-            <CloseIcon />
-          </IconButton>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={POPUP_IMAGE_SRC}
