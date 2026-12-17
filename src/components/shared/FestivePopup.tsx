@@ -12,7 +12,7 @@ import CloseIcon from '@mui/icons-material/Close';
 // filename each time ensures visitors always see the latest banner instead
 // of a cached older one.
 const POPUP_ENABLED = true;
-const POPUP_IMAGE_SRC = '/popup/festive-drive-home-oct-nov-2026.jpg';
+const POPUP_IMAGE_SRC = '/popup/introducing-201-dec-2026.jpg';
 const POPUP_OPEN_DELAY_MS = 400;
 
 const modalStyle = {
@@ -77,7 +77,7 @@ export default function FestivePopup() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={POPUP_IMAGE_SRC}
-            alt="Festive promotion"
+            alt="Introducing Indo Wagen 201 electric auto"
             style={{ display: 'block', width: '100%', height: 'auto' }}
             loading="eager"
           />
