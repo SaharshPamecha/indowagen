@@ -399,6 +399,8 @@ const ProductDetail: React.FC<ProductDetailProps> = async ({ params }) => {
 
                 {/* Enquire Now Button */}
                 <Button
+                  component={Link}
+                  href="/dealers/locator#become-distributor"
                   variant="contained"
                   sx={{
                     mt: 3,
